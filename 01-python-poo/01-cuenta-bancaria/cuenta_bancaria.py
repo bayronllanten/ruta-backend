@@ -7,19 +7,15 @@ class CuentaBancaria:
     def depositar(self,monto):
         if monto <= 0:
             raise ValueError('Monto inferior o igual a 0')
-       
-        saldo_nuevo = self.__saldo + monto
-        self.__saldo = saldo_nuevo
+        self.__saldo += monto
         
     def retirar(self,monto):
         if monto <= 0:
             raise ValueError('No puedes retirar 0 o inferior')
-        elif monto > self.__saldo:
+        if monto > self.__saldo:
             raise ValueError('no puedes retirar saldo mayor al que tienes')
-        else:
-            retirar =  self.__saldo - monto
-            self.__saldo = retirar
-
+        self.__saldo -= monto
+            
     @property
     def saldo(self):
         return self.__saldo
