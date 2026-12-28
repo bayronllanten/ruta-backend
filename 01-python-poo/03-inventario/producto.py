@@ -5,6 +5,8 @@ class Producto:
         self.nombre = nombre
         self.precio = precio
         self.__stock = 0 
+    def __str__(self):
+            return f'{self.nombre} | ${self.precio} | stock: {self.stock}'
 
     def agregar_stock(self,cantidad):
         if cantidad <= 0:
@@ -23,14 +25,5 @@ class Producto:
     def stock(self):
         return self.__stock
 
-try:
-    p_nombre = input('Ingresa el nombre del producto: ')
-    p_precio = int(input('Ingresa el precio del producto: '))
-    producto = Producto(p_nombre,p_precio)
-    producto.agregar_stock(10)
-    producto.vender(1)
-    print(f'{producto.nombre} (${producto.precio}): {producto.stock} unidades')
-except ValueError as error:
-    print(error)
 
 

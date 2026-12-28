@@ -47,4 +47,4 @@ chocolate.vender(3)
 print(inventario.valor_total())        # prueba 5 → 10000
 
 for producto in inventario.productos.values():
-    print(f'{producto.nombre} | ${producto.precio} | stock: {producto.stock}')
+    print(producto)
