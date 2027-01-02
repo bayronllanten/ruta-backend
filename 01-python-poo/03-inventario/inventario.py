@@ -1,4 +1,4 @@
-from producto import Producto
+from producto import Producto,StockInsuficiente
 
 class Inventario:
     def __init__(self):
@@ -48,3 +48,9 @@ print(inventario.valor_total())        # prueba 5 → 10000
 
 for producto in inventario.productos.values():
     print(producto)
+
+
+try:
+    chicle.vender(100)
+except StockInsuficiente as error:
+    print(error)

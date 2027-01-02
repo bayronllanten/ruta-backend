@@ -1,3 +1,7 @@
+
+class StockInsuficiente(Exception):
+    pass
+
 class Producto:
     def __init__(self,nombre,precio):
         if precio <= 0:
@@ -18,7 +22,7 @@ class Producto:
         if cantidad <= 0:
             raise ValueError('No se puede vender no hay stock')
         if cantidad > self.__stock:
-            raise ValueError('No puedes vender mas de lo que hay')
+            raise StockInsuficiente('No hay stock')
         self.__stock -= cantidad
 
     @property
